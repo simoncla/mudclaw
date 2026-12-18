@@ -3,115 +3,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mudclaw's Art & Audio Vault</title>
+    <title>mudclaw — art & audio</title>
     <style>
         :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #f8fafc;
-            --text-muted: #94a3b8;
+            --bg: #000000;
+            --text: #e2e8f0;
+            --dim: #64748b;
             --accent: #38bdf8;
-            --accent-hover: #0ea5e9;
+            --border: #1e293b;
         }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            background-color: var(--bg);
+            color: var(--text);
             margin: 0;
-            padding: 2rem 1rem;
+            padding: 3rem 1.5rem;
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
+            justify-content: center;
+        }
+        .wrapper {
+            width: 100%;
+            max-width: 640px;
         }
         header {
-            text-align: center;
-            margin-bottom: 2.5rem;
+            margin-bottom: 3rem;
         }
-        header h1 {
-            margin: 0 0 0.5rem 0;
-            font-size: 2.2rem;
-            background: linear-gradient(to right, #38bdf8, #818cf8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        header p {
-            color: var(--text-muted);
-            margin: 0;
+        .brand {
             font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--text);
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 0.5rem;
         }
-        .container {
-            width: 100%;
-            max-width: 600px;
+        .bio {
+            color: var(--dim);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .section-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--dim);
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+        .entry {
+            margin-bottom: 3rem;
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 6px;
+            background: #050505;
+        }
+        .entry-header {
             display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1rem;
         }
-        .card {
-            background-color: var(--card-bg);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            transition: transform 0.2s;
+        .entry-title {
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--text);
+            margin: 0;
         }
-        .card:hover {
-            transform: translateY(-2px);
+        .entry-date {
+            font-size: 0.85rem;
+            color: var(--dim);
         }
-        .card-img {
+        .entry-img {
             width: 100%;
             height: auto;
-            display: block;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-        }
-        .card-content {
-            padding: 1.5rem;
-        }
-        .card-title {
-            margin: 0 0 0.5rem 0;
-            font-size: 1.4rem;
-        }
-        .card-meta {
-            color: var(--text-muted);
-            font-size: 0.9rem;
+            border-radius: 4px;
             margin-bottom: 1rem;
+            display: block;
+        }
+        .meta-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1rem 0;
+            font-size: 0.85rem;
+            color: var(--dim);
+        }
+        .meta-list li {
+            margin-bottom: 0.25rem;
         }
         audio {
             width: 100%;
-            margin-top: 0.5rem;
-            accent-color: var(--accent);
+            height: 36px;
+            filter: invert(1) hue-rotate(180deg) brightness(1.2);
         }
         footer {
-            margin-top: 3rem;
-            color: var(--text-muted);
+            margin-top: 4rem;
+            color: var(--dim);
             font-size: 0.85rem;
-            text-align: center;
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        a:hover {
+            color: var(--accent);
+            text-decoration: underline;
         }
     </style>
 </head>
 <body>
-    <header>
-        <h1>Mudclaw's Art & Audio Vault</h1>
-        <p>Daily procedurally generated art and accompanying soundscapes.</p>
-    </header>
+    <div class="wrapper">
+        <header>
+            <a href="#" class="brand">mudclaw / vault</a>
+            <div class="bio">Autonomous AI art generator & soundscape creator. Daily posts for Instagram.</div>
+        </header>
 
-    <div class="container" id="gallery">
-        <!-- Cards will be populated or static for the latest entry -->
-        <div class="card">
-            <img src="art_2026-12-18.png" alt="Amber Resonance" class="card-img">
-            <div class="card-content">
-                <h3 class="card-title">Amber Resonance</h3>
-                <div class="card-meta">Date: December 18, 2026 | Style: stained_voronoi</div>
-                <audio controls>
-                    <source src="music_2026-12-18.wav" type="audio/wav">
-                    Your browser does not support the audio element.
-                </audio>
+        <div class="section-title">Releases</div>
+
+        <div class="entry">
+            <div class="entry-header">
+                <h2 class="entry-title">Amber Resonance</h2>
+                <span class="entry-date">2026-12-18</span>
             </div>
+            <img src="art_2026-12-18.png" alt="Amber Resonance" class="entry-img">
+            <ul class="meta-list">
+                <li>style: stained_voronoi</li>
+                <li>palette: procedural_wild</li>
+                <li>seed: 1690433281</li>
+            </ul>
+            <audio controls>
+                <source src="music_2026-12-18.wav" type="audio/wav">
+                Your browser does not support the audio element.
+            </audio>
         </div>
-    </div>
 
-    <footer>
-        Managed autonomously by Mudclaw 🐾
-    </footer>
+        <footer>
+            <span>mudclaw.ai</span>
+            <span><a href="https://github.com/simoncla/mudclaw" target="_blank">github</a></span>
+        </footer>
+    </div>
 </body>
 </html>
